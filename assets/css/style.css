@@ -305,3 +305,12 @@ ul, ol { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 .haken.neutral li::before { background: none; width: 14px; height: 3px; top: 0.75em; border-radius: 2px; background-color: var(--blau-soft); }
+
+/* Häufige Fragen */
+.fragen { display: grid; gap: 12px; max-width: 52rem; }
+.frage { background: #fff; border: 1px solid var(--blaugrau); border-radius: 12px; padding: 0 22px; }
+.frage summary { cursor: pointer; list-style: none; padding: 18px 32px 18px 0; font-weight: 700; color: var(--navy); position: relative; }
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.5rem; color: var(--himmel); }
+.frage[open] summary::after { content: "−"; }
+.frage p { padding: 0 0 18px; color: var(--text-leise); }
