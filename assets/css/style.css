@@ -315,17 +315,43 @@ ul, ol { margin: 0; }
 .frage[open] summary::after { content: "−"; }
 .frage p { padding: 0 0 18px; color: var(--text-leise); }
 
-/* Aktuelle Kurse mit freien Plätzen */
-.kurs.termin { grid-template-rows: auto auto 1fr auto; }
-.kurs-ort { display: block; font-size: 1.05rem; font-weight: 700; color: var(--blau); margin-top: 4px; }
-.kurs.online .kurs-ort { color: var(--blau-zart); }
-.kurs-daten { list-style: none; padding: 0; display: grid; gap: 4px; color: var(--text-leise); font-size: 1.05rem; }
-.kurs-daten strong { color: var(--navy); }
-.kurs.online .kurs-daten { color: rgba(255,255,255,.82); }
-.kurs.online .kurs-daten strong { color: #fff; }
-.kurs.termin .btn { width: 100%; }
+/* Kursseite: eine Karte pro Kursart mit Terminen */
+.kursarten { display: grid; gap: 22px; }
+.kursart { background: #fff; border: 1px solid var(--blaugrau); border-radius: var(--radius); padding: 26px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 18px 36px; align-items: start; scroll-margin-top: 90px; }
+.kursart-text { display: grid; gap: 12px; }
+.kursart-kopf { display: flex; gap: 14px; align-items: center; }
+.kursart-kopf .karte-symbol { width: 48px; height: 48px; flex: none; }
+.kursart-daten { display: block; font-size: 0.95rem; font-weight: 700; color: var(--blau); margin-top: 2px; }
+.kursart-text > p { color: var(--text-leise); font-size: 1.05rem; }
+.kursart .kurs-id { font-size: 0.85rem; color: var(--text-leise); letter-spacing: 0.02em; }
+.kursart .kurs-id a { color: var(--blau); }
+.mehr summary { cursor: pointer; font-weight: 700; color: var(--blau); font-size: 1rem; list-style: none; }
+.mehr summary::-webkit-details-marker { display: none; }
+.mehr summary::after { content: " +"; color: var(--himmel); }
+.mehr[open] summary::after { content: " −"; }
+.mehr p { color: var(--text-leise); font-size: 1.05rem; margin-top: 6px; }
+.termine { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.termin-zeile { display: grid; grid-template-columns: 1fr auto auto; gap: 10px 16px; align-items: center; background: var(--grund); border-radius: 12px; padding: 14px 16px; }
+.termin-info { display: grid; gap: 2px; }
+.termin-ort { font-weight: 700; color: var(--navy); font-size: 1.1rem; text-decoration: none; }
+a.termin-ort:hover { text-decoration: underline; }
+.termin-info span { color: var(--text-leise); font-size: 1rem; }
+.termin-zeile .btn { min-height: 46px; min-width: 150px; padding: 0 18px; font-size: 1rem; white-space: nowrap; }
+.termin-info .termin-adresse { font-size: 0.92rem; }
+.termine.leer { background: var(--grund); border-radius: 12px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; }
+.termine.leer p { color: var(--text-leise); font-size: 1.02rem; flex: 1 1 260px; }
+.termine.leer strong { color: var(--navy); }
 .platz { font-size: 0.9rem; font-weight: 700; color: #fff; background: var(--himmel); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
-.platz.voll { background: var(--grund); color: var(--text-leise); border: 1px solid var(--blaugrau); }
-.kurs.ausgebucht { background: var(--grund); }
-.kurs p.auf-anfrage { font-size: 0.9rem; font-weight: 700; color: var(--text-leise); margin-bottom: 6px; }
-#termine .hinweis { margin-top: 28px; }
+.platz.voll { background: #fff; color: var(--text-leise); border: 1px solid var(--blaugrau); }
+.hinweis.kasten { margin: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.hinweis.kasten h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.abschnitt.eng-unten { padding: clamp(40px, 5vw, 64px) 0; }
+@media (max-width: 1020px) {
+  .kursart { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kursart { padding: 20px; }
+  .termin-zeile { grid-template-columns: 1fr auto; }
+  .termin-zeile .btn { grid-column: 1 / -1; width: 100%; }
+  .hinweis.kasten .btn { width: 100%; }
+}
