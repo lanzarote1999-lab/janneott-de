@@ -314,3 +314,18 @@ ul, ol { margin: 0; }
 .frage summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 1.5rem; color: var(--himmel); }
 .frage[open] summary::after { content: "−"; }
 .frage p { padding: 0 0 18px; color: var(--text-leise); }
+
+/* Aktuelle Kurse mit freien Plätzen */
+.kurs.termin { grid-template-rows: auto auto 1fr auto; }
+.kurs-ort { display: block; font-size: 1.05rem; font-weight: 700; color: var(--blau); margin-top: 4px; }
+.kurs.online .kurs-ort { color: var(--blau-zart); }
+.kurs-daten { list-style: none; padding: 0; display: grid; gap: 4px; color: var(--text-leise); font-size: 1.05rem; }
+.kurs-daten strong { color: var(--navy); }
+.kurs.online .kurs-daten { color: rgba(255,255,255,.82); }
+.kurs.online .kurs-daten strong { color: #fff; }
+.kurs.termin .btn { width: 100%; }
+.platz { font-size: 0.9rem; font-weight: 700; color: #fff; background: var(--himmel); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.platz.voll { background: var(--grund); color: var(--text-leise); border: 1px solid var(--blaugrau); }
+.kurs.ausgebucht { background: var(--grund); }
+.kurs p.auf-anfrage { font-size: 0.9rem; font-weight: 700; color: var(--text-leise); margin-bottom: 6px; }
+#termine .hinweis { margin-top: 28px; }
