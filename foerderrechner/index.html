@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Förderrechner: Was zahlt meine Krankenkasse für den Präventionskurs? | Janne Ott</title>
+<meta name="description" content="Berechnen Sie in wenigen Sekunden, wie viel Ihre Krankenkasse von der Kursgebühr erstattet. Zertifizierte Präventionskurse nach § 20 SGB V, vor Ort und online.">
+
+<link rel="canonical" href="https://www.janneott.de/foerderrechner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Förderrechner: Was zahlt meine Krankenkasse für den Präventionskurs? | Janne Ott">
+<meta property="og:description" content="Berechnen Sie in wenigen Sekunden, wie viel Ihre Krankenkasse von der Kursgebühr erstattet. Zertifizierte Präventionskurse nach § 20 SGB V, vor Ort und online.">
+<meta property="og:url" content="https://www.janneott.de/foerderrechner/">
+<meta property="og:image" content="https://www.janneott.de/assets/img/janne-ott.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#082243">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/carlito-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261201b">
+<style>
+.rechner-feld { display: grid; gap: 8px; max-width: 520px; margin: 18px 0 10px; }
+.rechner-hinweis { font-size: .95rem; color: var(--text-leise); }
+.rechner-rahmen { margin-top: 18px; border: 1px solid var(--blaugrau); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.rechner-rahmen[hidden] { display: none; }
+.rechner-rahmen iframe { display: block; width: 100%; height: 360px; border: 0; }
+#rechner-aktion { margin-top: 18px; }
+#rechner-aktion[hidden] { display: none; }
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="huelle kopf-innen">
+    <a class="marke" href="../" aria-label="Janne Ott, zur Startseite">
+      <img src="../assets/img/logo-navy-160.png" alt="" width="46" height="46">
+      <span><strong>Janne Ott</strong><small>Gesundheitskurse &amp; Personal Training</small></span>
+    </a>
+    <button class="nav-schalter" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+    <nav class="nav" id="hauptmenue" aria-label="Hauptmenü"><ul><li><a href="../">Startseite</a></li><li><a href="../kurse/">Kurse</a></li><li><a href="../online-kurs/">Online-Kurs</a></li><li><a href="../personal-training/">Personal Training</a></li><li><a href="../firmenfitness-bgf/">Firmenfitness</a></li><li><a href="../ueber-mich/">Über mich</a></li><li class="nav-kontakt"><a href="../kontakt/">Kontakt</a></li></ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="seitenkopf auf-navy">
+  <div class="huelle"><span class="eyebrow">Förderrechner · Zuschuss der Krankenkasse</span><h1>Was zahlt Ihre <span class="akzent">Krankenkasse</span> für Ihren Kurs?</h1><p class="vorspann">Wählen Sie Ihren Kurs und Ihre Krankenkasse. Der Rechner zeigt Ihnen sofort, wie viel Sie von der Kursgebühr zurückbekommen.</p></div>
+  <svg class="welle" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C240 14 480 14 720 40s480 44 720 8V96H0z" fill="#A8CCE4" fill-opacity=".55"/><path d="M0 62C260 34 520 40 760 60s460 30 680 2V96H0z" fill="#7FB2D4" fill-opacity=".7"/><path d="M0 78C280 56 560 62 800 78s440 20 640-4V96H0z" fill="#ffffff"/></svg>
+</section>
+<section class="abschnitt eng">
+  <div class="huelle inhalt-raster">
+    <div class="fliesstext">
+      <h2>Zuschuss berechnen</h2>
+      <div class="feld rechner-feld">
+        <label for="kurs">1. Kurs auswählen</label>
+        <select id="kurs">
+          <option value="">Bitte Kurs auswählen</option>
+          <option value="KU-BE-B27NTW" data-preis="139">Rückenfit (8-Wochen Rückenfit Power Programm)</option>
+          <option value="KU-BE-JLS6VD" data-preis="139">Pilates</option>
+          <option value="KU-BE-8G4YWX" data-preis="139">FaszienFokus: Das Beweglichkeits-Programm</option>
+          <option value="KU-BE-WVP88X" data-preis="139">Kraft durch Functional Training</option>
+          <option value="KU-BE-P5F8GV" data-preis="149">Senioren-Fitness: Kräftigungstraining für Senioren</option>
+          <option value="KU-BE-25SG1D" data-preis="149">Bewegungsförderung für Kinder</option>
+          <option value="KU-BE-YLMZU6" data-preis="119" data-online="ja">Ganzkörperkräftigung im Live-Onlineseminar (online)</option>
+        </select>
+      </div>
+      <p class="rechner-hinweis">2. Danach wählen Sie im Rechner Ihre Krankenkasse. Der Rechner wird erst nach Ihrer Kursauswahl von zpp-konzepte.de geladen. Dabei wird Ihre IP-Adresse an diesen Anbieter übertragen. Mehr dazu in der <a href="../datenschutzerklaerung/">Datenschutzerklärung</a>.</p>
+      <div class="rechner-rahmen" id="rechner" hidden></div>
+      <p class="rechner-hinweis">Der Förder-Rechner wird betrieben von <a href="https://thepalia.de" target="_blank" rel="noopener">thepalia GmbH</a> und <a href="https://zpp-konzepte.de" target="_blank" rel="noopener">zpp-konzepte.de</a>.</p>
+      <div id="rechner-aktion" hidden><a class="btn" id="anmeldelink" href="../kontakt/">Jetzt Kursplatz sichern</a></div>
+
+      <h2>So kommen Sie an Ihren Zuschuss</h2>
+      <ol>
+        <li>Kurs auswählen und anmelden.</li>
+        <li>Kursgebühr nach Erhalt der Rechnung bezahlen.</li>
+        <li>An mindestens 80 Prozent der Termine teilnehmen.</li>
+        <li>Die Teilnahmebescheinigung, die Sie nach Kursende von mir bekommen, zusammen mit der Rechnung bei Ihrer Krankenkasse einreichen. Viele Kassen nehmen sie per App entgegen.</li>
+      </ol>
+
+      <h2>Gut zu wissen</h2>
+      <ul class="haken">
+        <li>Sie brauchen kein Rezept und keine ärztliche Verordnung.</li>
+        <li>Gesetzliche Krankenkassen bezuschussen in der Regel bis zu zwei Präventionskurse pro Kalenderjahr.</li>
+        <li>Die genaue Höhe legt jede Kasse selbst fest. Sie liegt meist bei 80 bis 100 Prozent der Kursgebühr.</li>
+        <li>Online-Kurse werden genauso bezuschusst wie Kurse vor Ort, wenn sie von der Zentralen Prüfstelle Prävention zertifiziert sind.</li>
+        <li>Privat versichert? Dann fragen Sie bitte bei Ihrer Versicherung nach, ob Ihr Tarif Gesundheitskurse erstattet.</li>
+      </ul>
+    </div>
+
+    <aside class="seitenkarte">
+      <div class="karte navy auf-navy">
+        <span class="eyebrow">Auf einen Blick</span>
+        <ul class="daten-liste">
+          <li><small>Zertifizierung</small><span>Zentrale Prüfstelle Prävention, § 20 SGB V</span></li>
+          <li><small>Erstattung</small><span>in der Regel 80 bis 100 Prozent</span></li>
+          <li><small>Voraussetzung</small><span>Teilnahme an mindestens 80 Prozent der Termine</span></li>
+          <li><small>Kurse pro Jahr</small><span>meist bis zu zwei</span></li>
+        </ul>
+        <a class="btn hell" href="../kurse/">Alle Kurse ansehen</a>
+      </div>
+      <div class="karte">
+        <h3>Lieber online trainieren?</h3>
+        <p>Ganzkörperkräftigung live per Zoom, dienstags 19:30 Uhr, ab 12.01.2027.</p>
+        <a class="textlink" href="../online-kurs/">Zum Online-Kurs</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+<div class="fuss-wrap"><svg class="welle-oben" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 520 4 760 26s460 32 680 4V72H0z" fill="#A8CCE4"/><path d="M0 44C260 20 520 24 780 42s440 22 660-2V72H0z" fill="#184890"/><path d="M0 56C280 38 560 42 820 56s420 14 620-6V72H0z" fill="#082243"/></svg></div>
+<footer class="fuss">
+  <div class="huelle">
+    <div class="fuss-raster">
+      <div>
+        <div class="fuss-marke"><img src="../assets/img/logo-weiss-160.png" alt="" width="54" height="54"><div><strong>Janne Ott</strong><span>Gesundheit. Bewegung. Lebensqualität.</span></div></div>
+        <p>Telefon <a href="tel:+4915755244333">0157 55244333</a><br>E-Mail <a href="mailto:kontakt@janneott.de">kontakt@janneott.de</a></p>
+      </div>
+      <div>
+        <h3>Angebote</h3>
+        <ul>
+          <li><a href="../kurse/">Präventionskurse</a></li>
+          <li><a href="../online-kurs/">Online-Kurs</a></li>
+          <li><a href="../personal-training/">Personal Training</a></li>
+          <li><a href="../firmenfitness-bgf/">Firmenfitness</a></li>
+          <li><a href="../foerderrechner/" aria-current="page">Förderrechner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rechtliches</h3>
+        <ul>
+          <li><a href="../impressum/">Impressum</a></li>
+          <li><a href="../datenschutzerklaerung/">Datenschutzerklärung</a></li>
+          <li><a href="../agb/">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten"><span><span class="goldlinie" aria-hidden="true"></span>© 2026 Janne Ott</span><span>Präventionskurse nach § 20 SGB V im Rheingau-Taunus-Kreis</span></div>
+  </div>
+</footer>
+<script>
+(function () {
+  var auswahl = document.getElementById('kurs');
+  var rahmen = document.getElementById('rechner');
+  var aktion = document.getElementById('rechner-aktion');
+  var link = document.getElementById('anmeldelink');
+  function laden() {
+    var opt = auswahl.options[auswahl.selectedIndex];
+    var kursId = auswahl.value;
+    if (!kursId) { rahmen.hidden = true; rahmen.innerHTML = ''; aktion.hidden = true; return; }
+    var preis = opt.getAttribute('data-preis');
+    var iframe = document.createElement('iframe');
+    iframe.title = 'Zuschussrechner für den gewählten Kurs';
+    iframe.loading = 'lazy';
+    iframe.src = 'https://zpp-konzepte.de/courses/rechner/embed?preis=' + encodeURIComponent(preis) + '&kursId=' + encodeURIComponent(kursId) + '&color=082243';
+    rahmen.innerHTML = '';
+    rahmen.appendChild(iframe);
+    rahmen.hidden = false;
+    link.href = opt.getAttribute('data-online') ? '../online-kurs/#anmeldung' : '../kontakt/';
+    aktion.hidden = false;
+  }
+  auswahl.addEventListener('change', laden);
+  var vorgabe = new URLSearchParams(location.search).get('kurs');
+  if (vorgabe) { auswahl.value = vorgabe; if (auswahl.value) laden(); }
+})();
+</script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
