@@ -355,3 +355,30 @@ a.termin-ort:hover { text-decoration: underline; }
   .termin-zeile .btn { grid-column: 1 / -1; width: 100%; }
   .hinweis.kasten .btn { width: 100%; }
 }
+
+/* Bewertungen und Social Media */
+.bewertung-kopf { width: fit-content; max-width: 100%; justify-self: start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 18px; padding: 10px 16px; border: 1px solid var(--blaugrau); border-radius: 999px; background: #fff; color: var(--text); text-decoration: none; }
+.bewertung-kopf:hover { border-color: var(--blau-zart); }
+.bewertung-kopf .sterne .stern { width: 18px; height: 18px; }
+.bewertung-kopf strong { color: var(--navy); font-size: 1.1rem; }
+.bewertung-kopf .pfeil { color: var(--blau); }
+.kopfblock .bewertung-kopf { margin: 14px 0 0; }
+.stimmen.zwei-spalten { grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 8px; }
+.stimmen.zwei-spalten .stimme { padding: 22px; }
+.stimmen.zwei-spalten blockquote { font-size: 1rem; }
+.sozial-band { background: var(--navy); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4.5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; }
+.sozial-band h2 { color: #fff; margin: 6px 0 8px; }
+.sozial-band p { color: rgba(255,255,255,.88); margin: 0; }
+.sozial-aktion { display: grid; gap: 14px; justify-items: start; }
+.sozial-aktion .btn { display: inline-flex; align-items: center; gap: 10px; }
+.sozial-aktion .btn svg, .sozial-klein svg, .fuss-sozial svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sozial-klein { display: flex; gap: 18px; }
+.sozial-klein a { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.85); text-decoration: none; font-size: .98rem; }
+.sozial-klein a:hover { color: #fff; }
+.fuss-sozial { display: flex; gap: 10px; margin-top: 16px; }
+.fuss-sozial a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; color: #fff; }
+.fuss-sozial a:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 640px) {
+  .stimmen.zwei-spalten { grid-template-columns: 1fr; }
+  .bewertung-kopf { border-radius: 14px; }
+}
