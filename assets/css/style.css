@@ -382,3 +382,33 @@ a.termin-ort:hover { text-decoration: underline; }
   .stimmen.zwei-spalten { grid-template-columns: 1fr; }
   .bewertung-kopf { border-radius: 14px; }
 }
+
+/* Vorstellungsvideo: Videokarte auf der Startseite, öffnet das Video groß */
+.portrait.mit-video { width: min(100%, 372px); }
+.video-start { display: block; position: relative; width: 100%; padding: 0; border: 0; background: var(--navy); cursor: pointer; font-family: var(--schrift); color: #fff; text-align: left; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 5px rgba(255,255,255,.14), 0 24px 54px rgba(0,0,0,.4); }
+.portrait .video-start img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 0; border-radius: 0; transition: transform .4s; }
+.video-start::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,34,67,.05) 40%, rgba(8,34,67,.92) 100%); }
+.video-start:hover img { transform: scale(1.03); }
+.video-knopf { position: absolute; z-index: 2; left: 50%; top: 57%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--himmel); display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(255,255,255,.95), 0 14px 34px rgba(0,0,0,.45); }
+.video-knopf::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #fff; animation: video-puls 2.2s ease-out infinite; }
+.video-knopf svg { width: 50px; height: 50px; fill: #fff; margin-left: 4px; }
+.video-zeile { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 18px; display: grid; gap: 2px; line-height: 1.25; }
+.video-zeile strong { font-size: 1.4rem; }
+.video-zeile span { font-size: 1.02rem; color: rgba(255,255,255,.9); }
+.portrait.mit-video .portrait-schild { position: relative; z-index: 1; left: auto; bottom: auto; margin-top: 18px; box-shadow: none; }
+@keyframes video-puls { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .video-knopf::before { animation: none; } .video-start img { transition: none; } }
+.video-dialog { border: 0; padding: 0; margin: auto; background: transparent; max-width: none; max-height: none; overflow: visible; }
+.video-dialog::backdrop { background: rgba(4,14,30,.86); }
+.video-innen { position: relative; }
+.video-dialog video { display: block; width: min(94vw, 48vh, 480px); width: min(94vw, 48dvh, 480px); height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); background: var(--navy); }
+.video-zu { position: absolute; right: 10px; top: 10px; z-index: 2; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(8,34,67,.78); cursor: pointer; display: grid; place-items: center; }
+.video-zu svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+@media (max-width: 1020px) {
+  .portrait.mit-video { width: min(100%, 320px); }
+  .portrait .video-start img { aspect-ratio: 1 / 1.08; object-position: 50% 12%; }
+  .held-raster { padding-top: 30px; }
+  .video-knopf { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+  .video-knopf svg { width: 44px; height: 44px; }
+  .portrait.mit-video .portrait-schild { margin-top: 14px; }
+}

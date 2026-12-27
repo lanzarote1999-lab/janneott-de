@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/carlito-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261212">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Janne Ott Gesundheitskurse & Personal Training", "description": "Zertifizierte Präventionskurse mit Krankenkassenzuschuss in Aarbergen, Hohenstein, Hünstetten und Mudershausen sowie online. Dazu Personal Training und Firmenfitness mit Janne Ott.", "url": "https://www.janneott.de/", "telephone": "+4915755244333", "email": "kontakt@janneott.de", "image": "https://www.janneott.de/assets/img/janne-ott.jpg", "logo": "https://www.janneott.de/assets/img/logo-navy-160.png", "priceRange": "€€", "areaServed": [{"@type": "City", "name": "Aarbergen"}, {"@type": "City", "name": "Hohenstein"}, {"@type": "City", "name": "Hünstetten"}, {"@type": "City", "name": "Mudershausen"}, {"@type": "City", "name": "Taunusstein"}, {"@type": "City", "name": "Idstein"}, {"@type": "City", "name": "Bad Schwalbach"}, {"@type": "City", "name": "Limburg an der Lahn"}, {"@type": "City", "name": "Diez"}, {"@type": "City", "name": "Wiesbaden"}, {"@type": "AdministrativeArea", "name": "Rheingau-Taunus-Kreis"}], "knowsAbout": ["Präventionskurse nach § 20 SGB V", "Rückentraining", "Pilates", "Faszientraining", "Functional Training", "Personal Training", "Betriebliche Gesundheitsförderung"], "sameAs": ["https://maps.google.com/?cid=2367044037454786315", "https://www.instagram.com/janne_ott/", "https://www.youtube.com/@janne_ott", "https://www.facebook.com/profile.php?id=61588310967454", "https://www.linkedin.com/in/janne-ott"], "founder": {"@type": "Person", "name": "Janne Ott", "jobTitle": "Präventionstrainer und Personal Trainer"}}</script>
 </head>
 <body>
@@ -45,8 +45,12 @@
       </div>
       <ul class="orte" aria-label="Kursorte"><li>Aarbergen</li><li>Hohenstein</li><li>Hünstetten</li><li>Mudershausen</li><li>online per Zoom</li></ul>
     </div>
-    <div class="portrait">
-      <img src="assets/img/janne-ott-600.jpg" alt="Porträt von Janne Ott" width="600" height="600">
+    <div class="portrait mit-video">
+      <button class="video-start" type="button" aria-haspopup="dialog" aria-label="Vorstellungsvideo von Janne Ott ansehen, 30 Sekunden">
+        <img src="assets/video/vorschau-training.jpg" alt="" width="640" height="800">
+        <span class="video-knopf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-zeile"><strong>Lernen Sie mich kennen</strong><span>Video, 30 Sekunden</span></span>
+      </button>
       <div class="portrait-schild"><strong>Janne Ott</strong><span>B.A. Bewegungs- und Sportwissenschaft</span><span>B.Sc. Ernährung und Fitness in der Prävention</span></div>
     </div>
   </div>
@@ -177,6 +181,33 @@
     <div class="fuss-unten"><span><span class="goldlinie" aria-hidden="true"></span>© 2026 Janne Ott</span><span>Präventionskurse nach § 20 SGB V im Rheingau-Taunus-Kreis</span></div>
   </div>
 </footer>
+<dialog class="video-dialog" id="video-dialog" aria-label="Vorstellungsvideo von Janne Ott">
+  <div class="video-innen">
+    <button class="video-zu" type="button" aria-label="Video schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video id="vorstellung" controls preload="none" playsinline poster="assets/video/vorstellung-poster.jpg" width="720" height="1280">
+      <source src="assets/video/vorstellung-kurz.mp4" type="video/mp4">
+    </video>
+  </div>
+</dialog>
 <script src="assets/js/main.js" defer></script>
+<script>
+(function () {
+  var start = document.querySelector('.video-start');
+  var fenster = document.getElementById('video-dialog');
+  var film = document.getElementById('vorstellung');
+  if (!start || !fenster || !film) return;
+  start.addEventListener('click', function () {
+    if (!fenster.showModal) { window.location.href = film.querySelector('source').src; return; }
+    fenster.showModal();
+    film.currentTime = 0;
+    var p = film.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  fenster.addEventListener('close', function () { film.pause(); });
+  fenster.addEventListener('click', function (e) {
+    if (e.target === fenster || e.target.closest('.video-zu')) fenster.close();
+  });
+})();
+</script>
 </body>
 </html>
