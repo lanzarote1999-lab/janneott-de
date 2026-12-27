@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Feedback zum Kurs | Janne Ott</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#082243">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/carlito-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=20261212">
+<style>
+[hidden] { display: none !important; }
+.bogen { max-width: 760px; display: grid; gap: 22px; }
+.einleitung { color: var(--text-leise); }
+.teil { display: grid; gap: 26px; background: var(--grund); border: 1px solid var(--blaugrau); border-radius: var(--radius); padding: clamp(22px, 3.5vw, 36px); }
+.teil h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); }
+.teil h3 { font-size: 1.15rem; color: var(--blau); padding-top: 14px; border-top: 1px solid var(--blaugrau); }
+.punkt { border: 0; margin: 0; padding: 0; min-width: 0; }
+.punkt legend { padding: 0; margin-bottom: 10px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+.punkt legend small, .feld small { font-weight: 400; font-size: 1rem; color: var(--text-leise); }
+.wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.wahl.skala { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 641px) { .wahl.fuenf { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.wahl.noten { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.wahl label { position: relative; cursor: pointer; }
+.wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wahl span { display: grid; place-items: center; min-height: 52px; padding: 8px 10px; border: 1px solid #b9c6d4; border-radius: 10px; background: #fff; text-align: center; line-height: 1.2; }
+.wahl input:hover + span { border-color: var(--blau); }
+.wahl input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
+.wahl input:focus-visible + span { outline: 3px solid var(--himmel); outline-offset: 2px; }
+.pole { display: flex; justify-content: space-between; margin-top: 6px; font-size: .95rem; color: var(--text-leise); }
+.punkt.fehlt legend, .haekchen.fehlt { color: var(--blau); }
+.punkt.fehlt .wahl span, .fehlt input[type=text], .fehlt input[type=month] { border: 2px solid var(--himmel); }
+.bogen .feld textarea { min-height: 110px; }
+.haekchen { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; cursor: pointer; line-height: 1.45; }
+.haekchen input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--navy); }
+.haekchen.fehlt { outline: 2px solid var(--himmel); outline-offset: 8px; border-radius: 6px; }
+.meldung { font-weight: 700; color: var(--navy); background: #fff; border-left: 4px solid var(--himmel); border-radius: 0 10px 10px 0; padding: 12px 16px; scroll-margin-top: 96px; }
+.abschluss { display: grid; gap: 18px; }
+.abschluss .btn { justify-self: start; }
+.klein { font-size: 1rem; color: var(--text-leise); }
+@media (max-width: 640px) {
+  .wahl:not(.skala):not(.noten) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wahl.fuenf label:last-child { grid-column: 1 / -1; }
+  .abschluss .btn { justify-self: stretch; }
+}
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="huelle kopf-innen">
+    <a class="marke" href="../" aria-label="Janne Ott, zur Startseite">
+      <img src="../assets/img/logo-navy-160.png" alt="" width="46" height="46">
+      <span><strong>Janne Ott</strong><small>Gesundheitskurse &amp; Personal Training</small></span>
+    </a>
+    <button class="nav-schalter" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+    <nav class="nav" id="hauptmenue" aria-label="Hauptmenü"><ul><li><a href="../">Startseite</a></li><li><a href="../kurse/">Kurse</a></li><li><a href="../online-kurs/">Online-Kurs</a></li><li><a href="../personal-training/">Personal Training</a></li><li><a href="../firmenfitness-bgf/">Firmenfitness</a></li><li><a href="../ueber-mich/">Über mich</a></li><li class="nav-kontakt"><a href="../kontakt/">Kontakt</a></li></ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="seitenkopf auf-navy">
+  <div class="huelle"><h1>Dein <span class="akzent">Feedback</span> zum Kurs</h1><p class="vorspann">Ganzkörperkräftigung im Live-Onlineseminar. Etwa 5 Minuten, freiwillig und ohne Namen.</p></div>
+  <svg class="welle" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C240 14 480 14 720 40s480 44 720 8V96H0z" fill="#A8CCE4" fill-opacity=".55"/><path d="M0 62C260 34 520 40 760 60s460 30 680 2V96H0z" fill="#7FB2D4" fill-opacity=".7"/><path d="M0 78C280 56 560 62 800 78s440 20 640-4V96H0z" fill="#ffffff"/></svg>
+</section>
+<section class="abschnitt eng">
+  <div class="huelle"><form class="bogen" id="bogen" action="https://eu-submit.jotform.com/submit/263586322749064" method="post" accept-charset="utf-8">
+    <input type="hidden" name="formID" value="263586322749064">
+    <input type="hidden" name="simple_spc" value="263586322749064-263586322749064">
+    <div hidden><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
+    <p class="einleitung">Mit deinen Antworten zeigst du, was der Kurs dir gebracht hat, und hilfst, ihn weiter zu verbessern. Ob und wie du antwortest, hat keinen Einfluss auf deine Teilnahmebescheinigung. Bitte gib auch in den Textfeldern keinen Namen an.</p>
+    <section class="teil"><h2>Dein Kurs</h2>
+      <p id="kurszeile" hidden></p>
+      <div class="feld" id="feld-id"><label for="kursid">Kurs-ID <small>(nennt dir deine Kursleitung)</small></label><input id="kursid" name="q5_q5_textbox3" type="text" autocomplete="off" required placeholder="KU-BE-XXXXXX" pattern="\s*[Kk][Uu]-[Bb][Ee]-[A-Za-z0-9]{6}\s*"></div>
+      <div class="feld" id="feld-start"><label for="start">Kursbeginn <small>(Monat und Jahr, zum Beispiel 01/2027)</small></label><input id="start" name="q4_q4_textbox2" type="text" autocomplete="off" required placeholder="01/2027" pattern="\s*(0?[1-9]|1[0-2])[\/.](20)?2[6-9]\s*"></div>
+      <fieldset class="punkt"><legend>Deine Altersgruppe <small>(freiwillig)</small></legend><div class="wahl"><label><input type="radio" name="q3_q3_radio1" value="unter 30"><span>unter 30</span></label><label><input type="radio" name="q3_q3_radio1" value="30 bis 44"><span>30 bis 44</span></label><label><input type="radio" name="q3_q3_radio1" value="45 bis 59"><span>45 bis 59</span></label><label><input type="radio" name="q3_q3_radio1" value="60 und älter"><span>60 und älter</span></label></div></fieldset>
+    </section>
+    <section class="teil"><h2>Dein Training und Befinden, vorher und jetzt</h2>
+      <fieldset class="punkt"><legend>An wie vielen Tagen pro Woche hast du VOR dem Kurs gezielt deine Muskulatur gekräftigt?</legend><div class="wahl"><label><input type="radio" name="q7_q7_radio5" value="an keinem Tag" required><span>an keinem Tag</span></label><label><input type="radio" name="q7_q7_radio5" value="1 Tag" required><span>1 Tag</span></label><label><input type="radio" name="q7_q7_radio5" value="2 Tage" required><span>2 Tage</span></label><label><input type="radio" name="q7_q7_radio5" value="3 Tage oder mehr" required><span>3 Tage oder mehr</span></label></div></fieldset>
+      <fieldset class="punkt"><legend>Und JETZT, am Ende des Kurses? Zähle nur dein eigenes Training, nicht die Kurseinheit selbst.</legend><div class="wahl"><label><input type="radio" name="q8_q8_radio6" value="an keinem Tag" required><span>an keinem Tag</span></label><label><input type="radio" name="q8_q8_radio6" value="1 Tag" required><span>1 Tag</span></label><label><input type="radio" name="q8_q8_radio6" value="2 Tage" required><span>2 Tage</span></label><label><input type="radio" name="q8_q8_radio6" value="3 Tage oder mehr" required><span>3 Tage oder mehr</span></label></div></fieldset>
+      <fieldset class="punkt"><legend>Wie war dein allgemeiner Gesundheitszustand VOR dem Kurs?</legend><div class="wahl fuenf"><label><input type="radio" name="q9_q9_radio7" value="sehr gut" required><span>sehr gut</span></label><label><input type="radio" name="q9_q9_radio7" value="gut" required><span>gut</span></label><label><input type="radio" name="q9_q9_radio7" value="mittelmäßig" required><span>mittelmäßig</span></label><label><input type="radio" name="q9_q9_radio7" value="schlecht" required><span>schlecht</span></label><label><input type="radio" name="q9_q9_radio7" value="sehr schlecht" required><span>sehr schlecht</span></label></div></fieldset>
+      <fieldset class="punkt"><legend>Wie ist dein allgemeiner Gesundheitszustand JETZT?</legend><div class="wahl fuenf"><label><input type="radio" name="q10_q10_radio8" value="sehr gut" required><span>sehr gut</span></label><label><input type="radio" name="q10_q10_radio8" value="gut" required><span>gut</span></label><label><input type="radio" name="q10_q10_radio8" value="mittelmäßig" required><span>mittelmäßig</span></label><label><input type="radio" name="q10_q10_radio8" value="schlecht" required><span>schlecht</span></label><label><input type="radio" name="q10_q10_radio8" value="sehr schlecht" required><span>sehr schlecht</span></label></div></fieldset>
+    </section>
+    <section class="teil"><h2>Wie sehr treffen diese Aussagen auf dich zu?</h2><h3>Anwenden und dranbleiben</h3><fieldset class="punkt"><legend>Ich kann die Übungen aus dem Kurs selbstständig und sicher ausführen.</legend><div class="wahl skala"><label><input type="radio" name="q14_q14_scale12" value="1" required><span>1</span></label><label><input type="radio" name="q14_q14_scale12" value="2" required><span>2</span></label><label><input type="radio" name="q14_q14_scale12" value="3" required><span>3</span></label><label><input type="radio" name="q14_q14_scale12" value="4" required><span>4</span></label><label><input type="radio" name="q14_q14_scale12" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Ich kann einschätzen, wie stark ich mich belaste, und die Übungen passend steigern.</legend><div class="wahl skala"><label><input type="radio" name="q15_q15_scale13" value="1" required><span>1</span></label><label><input type="radio" name="q15_q15_scale13" value="2" required><span>2</span></label><label><input type="radio" name="q15_q15_scale13" value="3" required><span>3</span></label><label><input type="radio" name="q15_q15_scale13" value="4" required><span>4</span></label><label><input type="radio" name="q15_q15_scale13" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Ich habe Übungen auch zwischen den Kurseinheiten in meinen Alltag eingebaut.</legend><div class="wahl skala"><label><input type="radio" name="q16_q16_scale14" value="1" required><span>1</span></label><label><input type="radio" name="q16_q16_scale14" value="2" required><span>2</span></label><label><input type="radio" name="q16_q16_scale14" value="3" required><span>3</span></label><label><input type="radio" name="q16_q16_scale14" value="4" required><span>4</span></label><label><input type="radio" name="q16_q16_scale14" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Ich habe vor, nach dem Kurs regelmäßig weiter zu trainieren.</legend><div class="wahl skala"><label><input type="radio" name="q17_q17_scale15" value="1" required><span>1</span></label><label><input type="radio" name="q17_q17_scale15" value="2" required><span>2</span></label><label><input type="radio" name="q17_q17_scale15" value="3" required><span>3</span></label><label><input type="radio" name="q17_q17_scale15" value="4" required><span>4</span></label><label><input type="radio" name="q17_q17_scale15" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Ich traue mir zu, auch ohne Anleitung dranzubleiben.</legend><div class="wahl skala"><label><input type="radio" name="q18_q18_scale16" value="1" required><span>1</span></label><label><input type="radio" name="q18_q18_scale16" value="2" required><span>2</span></label><label><input type="radio" name="q18_q18_scale16" value="3" required><span>3</span></label><label><input type="radio" name="q18_q18_scale16" value="4" required><span>4</span></label><label><input type="radio" name="q18_q18_scale16" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><h3>Gesundheit und Wohlbefinden</h3><fieldset class="punkt"><legend>Ich fühle mich insgesamt kräftiger als vor dem Kurs.</legend><div class="wahl skala"><label><input type="radio" name="q20_q20_scale18" value="1" required><span>1</span></label><label><input type="radio" name="q20_q20_scale18" value="2" required><span>2</span></label><label><input type="radio" name="q20_q20_scale18" value="3" required><span>3</span></label><label><input type="radio" name="q20_q20_scale18" value="4" required><span>4</span></label><label><input type="radio" name="q20_q20_scale18" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Alltägliche Belastungen wie Treppensteigen oder Tragen fallen mir leichter.</legend><div class="wahl skala"><label><input type="radio" name="q21_q21_scale19" value="1" required><span>1</span></label><label><input type="radio" name="q21_q21_scale19" value="2" required><span>2</span></label><label><input type="radio" name="q21_q21_scale19" value="3" required><span>3</span></label><label><input type="radio" name="q21_q21_scale19" value="4" required><span>4</span></label><label><input type="radio" name="q21_q21_scale19" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Ich fühle mich insgesamt wohler als vor dem Kurs.</legend><div class="wahl skala"><label><input type="radio" name="q22_q22_scale20" value="1" required><span>1</span></label><label><input type="radio" name="q22_q22_scale20" value="2" required><span>2</span></label><label><input type="radio" name="q22_q22_scale20" value="3" required><span>3</span></label><label><input type="radio" name="q22_q22_scale20" value="4" required><span>4</span></label><label><input type="radio" name="q22_q22_scale20" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><h3>Ziel und Schwerpunkt des Kurses</h3><fieldset class="punkt"><legend>Das Ziel des Kurses war für mich von Anfang an klar.</legend><div class="wahl skala"><label><input type="radio" name="q24_q24_scale22" value="1" required><span>1</span></label><label><input type="radio" name="q24_q24_scale22" value="2" required><span>2</span></label><label><input type="radio" name="q24_q24_scale22" value="3" required><span>3</span></label><label><input type="radio" name="q24_q24_scale22" value="4" required><span>4</span></label><label><input type="radio" name="q24_q24_scale22" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Die Kräftigung des ganzen Körpers stand in jeder Einheit im Mittelpunkt.</legend><div class="wahl skala"><label><input type="radio" name="q25_q25_scale23" value="1" required><span>1</span></label><label><input type="radio" name="q25_q25_scale23" value="2" required><span>2</span></label><label><input type="radio" name="q25_q25_scale23" value="3" required><span>3</span></label><label><input type="radio" name="q25_q25_scale23" value="4" required><span>4</span></label><label><input type="radio" name="q25_q25_scale23" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><h3>Verständlichkeit und Durchführung</h3><fieldset class="punkt"><legend>Die Erklärungen und Wissensteile waren verständlich.</legend><div class="wahl skala"><label><input type="radio" name="q27_q27_scale25" value="1" required><span>1</span></label><label><input type="radio" name="q27_q27_scale25" value="2" required><span>2</span></label><label><input type="radio" name="q27_q27_scale25" value="3" required><span>3</span></label><label><input type="radio" name="q27_q27_scale25" value="4" required><span>4</span></label><label><input type="radio" name="q27_q27_scale25" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Die Übungen waren auch ohne Vorerfahrung gut machbar.</legend><div class="wahl skala"><label><input type="radio" name="q28_q28_scale26" value="1" required><span>1</span></label><label><input type="radio" name="q28_q28_scale26" value="2" required><span>2</span></label><label><input type="radio" name="q28_q28_scale26" value="3" required><span>3</span></label><label><input type="radio" name="q28_q28_scale26" value="4" required><span>4</span></label><label><input type="radio" name="q28_q28_scale26" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Die drei Schwierigkeitsstufen haben mir geholfen, in meinem Tempo zu trainieren.</legend><div class="wahl skala"><label><input type="radio" name="q29_q29_scale27" value="1" required><span>1</span></label><label><input type="radio" name="q29_q29_scale27" value="2" required><span>2</span></label><label><input type="radio" name="q29_q29_scale27" value="3" required><span>3</span></label><label><input type="radio" name="q29_q29_scale27" value="4" required><span>4</span></label><label><input type="radio" name="q29_q29_scale27" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Die Korrekturen der Kursleitung über die Kamera haben mir geholfen.</legend><div class="wahl skala"><label><input type="radio" name="q30_q30_scale28" value="1" required><span>1</span></label><label><input type="radio" name="q30_q30_scale28" value="2" required><span>2</span></label><label><input type="radio" name="q30_q30_scale28" value="3" required><span>3</span></label><label><input type="radio" name="q30_q30_scale28" value="4" required><span>4</span></label><label><input type="radio" name="q30_q30_scale28" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Das Teilnehmerheft war hilfreich.</legend><div class="wahl skala"><label><input type="radio" name="q31_q31_scale29" value="1" required><span>1</span></label><label><input type="radio" name="q31_q31_scale29" value="2" required><span>2</span></label><label><input type="radio" name="q31_q31_scale29" value="3" required><span>3</span></label><label><input type="radio" name="q31_q31_scale29" value="4" required><span>4</span></label><label><input type="radio" name="q31_q31_scale29" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset><fieldset class="punkt"><legend>Die Technik (Zoom) hat gut funktioniert.</legend><div class="wahl skala"><label><input type="radio" name="q32_q32_scale30" value="1" required><span>1</span></label><label><input type="radio" name="q32_q32_scale30" value="2" required><span>2</span></label><label><input type="radio" name="q32_q32_scale30" value="3" required><span>3</span></label><label><input type="radio" name="q32_q32_scale30" value="4" required><span>4</span></label><label><input type="radio" name="q32_q32_scale30" value="5" required><span>5</span></label></div><div class="pole" aria-hidden="true"><span>trifft gar nicht zu</span><span>trifft voll zu</span></div></fieldset></section>
+    <section class="teil"><h2>Dein Gesamturteil</h2>
+      <fieldset class="punkt"><legend>Wie zufrieden bist du insgesamt mit dem Kurs? <small>(Schulnote)</small></legend><div class="wahl noten"><label><input type="radio" name="q34_q34_radio32" value="Note 1" required><span>1</span></label><label><input type="radio" name="q34_q34_radio32" value="Note 2" required><span>2</span></label><label><input type="radio" name="q34_q34_radio32" value="Note 3" required><span>3</span></label><label><input type="radio" name="q34_q34_radio32" value="Note 4" required><span>4</span></label><label><input type="radio" name="q34_q34_radio32" value="Note 5" required><span>5</span></label><label><input type="radio" name="q34_q34_radio32" value="Note 6" required><span>6</span></label></div></fieldset>
+      <fieldset class="punkt"><legend>Würdest du den Kurs weiterempfehlen?</legend><div class="wahl"><label><input type="radio" name="q35_q35_radio33" value="ja" required><span>ja</span></label><label><input type="radio" name="q35_q35_radio33" value="eher ja" required><span>eher ja</span></label><label><input type="radio" name="q35_q35_radio33" value="eher nein" required><span>eher nein</span></label><label><input type="radio" name="q35_q35_radio33" value="nein" required><span>nein</span></label></div></fieldset>
+      <div class="feld"><label for="gefallen">Was hat dir besonders gefallen? <small>(freiwillig)</small></label><textarea id="gefallen" name="q36_q36_textarea34"></textarea></div>
+      <div class="feld"><label for="besser">Was sollte verbessert werden? <small>(freiwillig)</small></label><textarea id="besser" name="q37_q37_textarea35"></textarea></div>
+    </section>
+    <div class="abschluss">
+      <label class="haekchen"><input type="checkbox" id="ok" required><span>Ich bin einverstanden, dass meine Antworten, auch die zu meinem Gesundheitszustand, wie unten beschrieben verarbeitet werden.</span></label>
+      <p class="meldung" id="meldung" role="alert" hidden></p>
+      <button class="btn" type="submit" id="senden">Absenden</button>
+      <p class="klein">Der Versand läuft über Jotform. Dabei wird technisch bedingt deine IP-Adresse gespeichert. Sie wird nicht ausgewertet und zusammen mit der Einsendung gelöscht, sobald deine Antworten ohne IP-Adresse in die Auswertungstabelle übertragen sind. Die Zentrale Prüfstelle Prävention erhält die Antworten nur anonymisiert. Mehr in der <a href="../datenschutzerklaerung/#feedback">Datenschutzerklärung</a>.</p>
+    </div>
+  </form></div>
+</section>
+</main>
+<div class="fuss-wrap"><svg class="welle-oben" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 0 520 4 760 26s460 32 680 4V72H0z" fill="#A8CCE4"/><path d="M0 44C260 20 520 24 780 42s440 22 660-2V72H0z" fill="#184890"/><path d="M0 56C280 38 560 42 820 56s420 14 620-6V72H0z" fill="#082243"/></svg></div>
+<footer class="fuss">
+  <div class="huelle">
+    <div class="fuss-raster">
+      <div>
+        <div class="fuss-marke"><img src="../assets/img/logo-weiss-160.png" alt="" width="54" height="54"><div><strong>Janne Ott</strong><span>Gesundheit. Bewegung. Lebensqualität.</span></div></div>
+        <p>Telefon <a href="tel:+4915755244333">0157 55244333</a><br>E-Mail <a href="mailto:kontakt@janneott.de">kontakt@janneott.de</a></p>
+        <div class="fuss-sozial"><a href="https://www.instagram.com/janne_ott/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://www.youtube.com/@janne_ott" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61588310967454" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H9v3h2.5v7"/></svg></a></div>
+      </div>
+      <div>
+        <h3>Angebote</h3>
+        <ul>
+          <li><a href="../kurse/">Präventionskurse</a></li>
+          <li><a href="../online-kurs/">Online-Kurs</a></li>
+          <li><a href="../personal-training/">Personal Training</a></li>
+          <li><a href="../firmenfitness-bgf/">Firmenfitness</a></li>
+          <li><a href="../foerderrechner/">Förderrechner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rechtliches</h3>
+        <ul>
+          <li><a href="../impressum/">Impressum</a></li>
+          <li><a href="../datenschutzerklaerung/">Datenschutzerklärung</a></li>
+          <li><a href="../agb/">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fuss-unten"><span><span class="goldlinie" aria-hidden="true"></span>© 2026 Janne Ott</span><span>Präventionskurse nach § 20 SGB V im Rheingau-Taunus-Kreis</span></div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+<script>
+(function () {
+  var form = document.getElementById('bogen'), id = document.getElementById('kursid'), start = document.getElementById('start');
+  var meldung = document.getElementById('meldung'), knopf = document.getElementById('senden');
+  var p = new URLSearchParams(location.search);
+  var kurs = (p.get('kurs') || '').trim().toUpperCase(), beginn = /^(0[1-9]|1[0-2])-(20\d\d)$/.exec((p.get('start') || '').trim());
+  var monate = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'], teile = [];
+  // Kurs-ID und Kursbeginn aus dem Link übernehmen, dann müssen die Teilnehmenden nichts eintippen
+  if (/^KU-BE-[A-Z0-9]{6}$/.test(kurs)) { id.value = kurs; document.getElementById('feld-id').hidden = true; teile.push('Kurs-ID ' + kurs); }
+  if (beginn) { start.value = beginn[1] + '/' + beginn[2]; document.getElementById('feld-start').hidden = true; teile.push('Start ' + monate[beginn[1] - 1] + ' ' + beginn[2]); }
+  if (teile.length) { var z = document.getElementById('kurszeile'); z.textContent = 'Ganzkörperkräftigung im Live-Onlineseminar, ' + teile.join(', '); z.hidden = false; }
+
+  form.noValidate = true;
+  function rahmen(el) { return el.closest('.punkt, .feld, .haekchen'); }
+  form.addEventListener('change', function (e) { var r = rahmen(e.target); if (r) r.classList.remove('fehlt'); });
+  form.addEventListener('submit', function (e) {
+    var offen = [];
+    [].forEach.call(form.querySelectorAll('.fehlt'), function (x) { x.classList.remove('fehlt'); });
+    [].forEach.call(form.elements, function (el) {
+      if (el.willValidate && !el.checkValidity()) { var r = rahmen(el); if (r && offen.indexOf(r) < 0) offen.push(r); }
+    });
+    if (offen.length) {
+      e.preventDefault();
+      offen.forEach(function (r) { r.classList.add('fehlt'); });
+      meldung.textContent = offen.length === 1 ? 'Eine Angabe fehlt noch. Sie ist blau markiert.' : 'Es fehlen noch ' + offen.length + ' Angaben. Sie sind blau markiert.';
+      meldung.hidden = false;
+      var ziel = offen[0].querySelector('input'); ziel.focus({ preventScroll: true });
+      offen[0].parentNode.insertBefore(meldung, offen[0]);
+      meldung.scrollIntoView({ block: 'start' });
+      return;
+    }
+    meldung.hidden = true;
+    id.value = id.value.trim().toUpperCase();
+    knopf.disabled = true; knopf.textContent = 'Wird gesendet';
+  });
+  // Nach "Zurück" im Browser wieder absendbar
+  window.addEventListener('pageshow', function () { knopf.disabled = false; knopf.textContent = 'Absenden'; });
+})();
+</script>
+</body>
+</html>
